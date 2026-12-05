@@ -24,7 +24,7 @@ stream = client.chat.completions.create(
     model="claude-sonnet-5-5",
     messages=[
         {"role": "system", "content": "You are an automobile expert"},
-        {"role": "user", "content": "Which car engine is better for City, a Turbo changed or naturally asprited"},
+        {"role": "user", "content": "Which car engine is better for City, a turbocharged or naturally aspirated"},
     ],
     stream=True,
 )

@@ -1,22 +1,19 @@
-from claude_agent_sdk import query, ClaudeAgentOptions
 import asyncio
+
+from claude_agent_sdk import AssistantMessage, ClaudeAgentOptions, TextBlock, query
 from dotenv import load_dotenv
+
 load_dotenv()
-import os
+
 
 async def main():
-    user_message = "Hello, how are you?"
-    options = ClaudeAgentOptions(
-        model="claude-haiku-4-5"
-    )
+    options = ClaudeAgentOptions(model="claude-haiku-4-5")
 
+    async for message in query(prompt="Hello, how are you?", options=options):
+        if isinstance(message, AssistantMessage):
+            for block in message.content:
+                if isinstance(block, TextBlock):
+                    print(block.text)
 
-    claude_query = query(
-        prompt = user_message,
-        options=options
-    )
-
-    async for message in claude_query:
-        print(message)
 
 asyncio.run(main())
