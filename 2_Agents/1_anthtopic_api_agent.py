@@ -50,11 +50,11 @@ tools = [
     {
         "name": "get_weather",
         "description": (
-            "Returns simulated weather information for a given city, "
+            "Returns weather information for a given city, "
             "including temperature, weather conditions, humidity "
             "and wind speed. Use this tool when the user asks "
             "about weather in a specific location. "
-            "The returned data is dummy data, not a live forecast."
+            "The tool uses OpenWeather API to get the informations and it is live data."
         ),
         "input_schema": {
             "type": "object",
@@ -102,7 +102,7 @@ while True:
         messages=messages
     )
 
-    print("This is the user_input message:", messages)
+    # print("This is the user_input message:", messages)
 
     messages.append({
         "role": "assistant",
