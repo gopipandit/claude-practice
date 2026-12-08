@@ -55,13 +55,6 @@ llm_graph.add_edge("llm_summarize",END)
 compiled_graph = llm_graph.compile()
 
 
-
-
-# # Generate the image
-# png = compiled_graph.get_graph().draw_mermaid_png()
-# with open("llm_graph.png", "wb") as f:
-#     f.write(png)
-
 async def run_graph():
     response = await compiled_graph.ainvoke(
         {
@@ -72,14 +65,3 @@ async def run_graph():
     print(response['final_answer'])
 
 asyncio.run(run_graph())
-
-# response = compiled_graph.ainvoke(
-#     {
-
-
-#         "messages":[HumanMessage(content="What are agentic AL I wnt too know")],
-#         "final_answer":None
-#     }
-# )
-
-# print(response)
